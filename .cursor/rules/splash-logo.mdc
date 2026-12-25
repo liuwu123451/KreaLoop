@@ -1,0 +1,13 @@
+---
+description: Splash logo stays only until the opening video's first frame, then hides immediately
+globs: app/src/main/kotlin/com/kreavideo/studio/lab/ui/splash/**,app/src/main/kotlin/com/kreavideo/studio/lab/MainActivity.kt,app/src/main/kotlin/com/kreavideo/studio/lab/ui/KreaRoot.kt,app/src/main/res/values-v31/themes.xml
+alwaysApply: false
+---
+
+# 启动页 Logo
+
+展示 Logo 的唯一原因：开屏视频的第一帧还没有播出来。
+
+视频第一帧播放出来之后，立刻把 Logo 隐藏掉。不要用超时、离页或淡出把 Logo 提前拿掉，也不要在视频已经出画之后继续盖着 Logo。
+
+系统启动画面（`SplashScreenView`）不要按在窗口上等待视频。那一层会挡住播放器，第一帧出不来，Logo 就会一直停着。系统画面在界面画出后马上撤掉；同一张 Logo 叠在视频上，等 `onRenderedFirstFrame` 再隐藏。
